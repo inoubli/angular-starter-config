@@ -1,0 +1,43 @@
+
+@if (isSubmitting()) {
+    <div class="flex justify-content-center py-6">
+        <p-progress-spinner/>
+    </div>
+} @else {
+    <p-card [header]="mode() === 'login' ? 'Connexion' : 'Creer un compte'" class="auth-card">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div >
+            <div class="p-field">
+                <label for="username">Nom d'utilisateur</label>
+                <input id="username" type="text" pInputText formControlName="username" class="w-full" />
+                <small class="invalid-feedback">
+                  Nom d'utilisateur est requis.
+                </small>
+                </div>
+    
+              <div class="p-field">
+                <label for="password">Mot de passe</label>
+                <p-password id="password" formControlName="password" class="w-full" inputStyleClass="w-full"></p-password>
+                <small class="invalid-feedback">
+                  Mot de passe est requis (min 4 caractères).
+                </small>
+              </div>
+        </div> 
+    
+          <div class="flex gap-2 justify-content-end mt-4">
+            <p-button 
+                (onClick)="toggleMode()"
+                [label]="mode() === 'login' ? 'Creer un compte' : 'Se connecter'"
+                severity="secondary">
+            </p-button>
+            <p-button 
+                type="submit"
+                [label]="mode() === 'login' ? 'Connexion' : 'Creer le compte'"
+                [loading]="isSubmitting()">
+            </p-button>
+          </div>
+      
+        </form>
+    </p-card>
+}
+  

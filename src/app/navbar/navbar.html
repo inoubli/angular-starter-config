@@ -1,0 +1,36 @@
+<header class="navbar-shadow p-3 mb-4">
+    <div class="container flex justify-content-between align-items-center">
+        <a routerLink="/" class="navbar-logo flex gap-2 align-items-center">
+            <img ngSrc="/logo-prompt-hub.png" alt="logo" width="36" height="36"/>
+            Prompt Hub
+        </a>
+        <div style="width: 150px;">{{ authService.currentUser()?.username ?? 'EMPTY' }}</div>
+        <div class="flex align-items-center gap-2">
+            @if (authService.currentUser(); as currentUser) {
+                <span class="text-sm text-color-secondary">Bienvenue, {{ currentUser.username }}</span>
+                <p-button 
+                    severity="secondary"
+                    label="Deconnexion"
+                    size="small"
+                    [loading]="isLoggingOut()"
+                    (click)="logout()"
+                ></p-button>
+            } @else {
+                <p-button 
+                   severity="secondary"
+                   routerLink="/auth"
+                   label="Connexion" 
+                   size="small"
+               ></p-button>
+            }
+
+            <p-button 
+                severity="secondary"
+                [icon]="isDark() ? 'pi pi-sun' : 'pi pi-moon'" size="small" 
+                (click)="isDark.update(value => !value)">
+            </p-button>
+
+            <p-button label="Ajouter" icon="pi pi-plus" size="small" routerLink="/prompts/create"></p-button>
+        </div>
+    </div>
+</header>
